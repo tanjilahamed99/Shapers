@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #000;
+  --color-paper: #fff;
+  --color-blush: #f6c9cf;
+  --color-vermilion: #e02a2d;
+  --color-powder: #cfe0f3;
+  --color-cobalt: #2d6db5;
+  --color-sun: #ffe67a;
+  --color-mustard: #f2b600;
+  --font-display: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 7rem;
+  -webkit-text-size-adjust: 100%;
+}
+/* bigger screens get proportionally bigger type and spacing (everything is in rem) */
+@media (min-width: 1600px) {
+  html { font-size: 112.5%; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 125%; }
+}
+body {
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* One fluid container for the whole site: 90% of the screen, capped only on huge monitors */
+.wrap {
+  width: 90%;
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* ---------- Page entrance ---------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.reveal {
+  animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

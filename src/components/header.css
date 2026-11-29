@@ -1,0 +1,26 @@
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #000000;
+  background-color: #ffffff;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.social-icon-link:hover {
+  opacity: 0.65;
+  transform: translateY(-1px);
+}
+.social-svg {
+  width: 28px;
+  height: 28px;
+}
